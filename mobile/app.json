@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "DICT GPS Camera Reporting",
+    "slug": "dict-gps-camera-reporting",
+    "scheme": "dictgps",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow access to camera for report capture"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow location access to geotag reports"
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow saving stamped photos to your media library"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 24,
+            "kotlinVersion": "1.9.24"
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "android": {
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
+      "package": "com.anonymous.dictgpscamerareporting"
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "ad73b511-cf7f-4a4c-a8ae-b01bf9a36646"
+      }
+    }
+  }
+}

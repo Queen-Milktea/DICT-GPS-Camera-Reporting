@@ -1,0 +1,31 @@
+version: '3.9'
+services:
+  mongo:
+    image: mongo:7
+    container_name: dict-gps-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+  server:
+    build: ./server
+    container_name: dict-gps-server
+    command: npm run dev
+    working_dir: /app
+    volumes:
+      - ./server:/app
+      - /app/node_modules
+    environment:
+      - PORT=4000
+      - MONGODB_URI=mongodb://mongo:27017/dict_gps_camera_reporting
+      - JWT_SECRET=change-me
+      - JWT_EXPIRES_IN=7d
+      - ADMIN_WEB_ORIGIN=http://localhost:5173
+      - MOBILE_ORIGIN=*
+    ports:
+      - "4000:4000"
+    depends_on:
+      - mongo
+volumes:
+  mongo_data:
